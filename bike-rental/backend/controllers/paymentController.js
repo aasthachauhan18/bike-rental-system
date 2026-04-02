@@ -5,13 +5,19 @@ export const createPayment = async (req, res) => {
   const { bookingId, method, amount } = req.body;
 
   if (!bookingId || !method || !amount) {
-    return res.status(400).json({ success: false, message: "All payment fields are required" });
+    return res.status(400).json({
+      success: false,
+      message: "All payment fields are required"
+    });
   }
 
   const booking = await Booking.findOne({ bookingId }).populate("bike");
 
   if (!booking) {
-    return res.status(404).json({ success: false, message: "Booking not found" });
+    return res.status(404).json({
+      success: false,
+      message: "Booking not found"
+    });
   }
 
   const payment = await Payment.create({
@@ -24,12 +30,12 @@ export const createPayment = async (req, res) => {
   });
 
   booking.status = "Pending";
-booking.paidAt = new Date().toLocaleDateString("en-IN");
-await booking.save();
+  booking.paidAt = new Date().toLocaleDateString("en-IN");
+  await booking.save();
 
   res.status(201).json({
     success: true,
-    message: "Payment successful",
+    message: "Payment successful. Booking sent for admin approval.",
     data: {
       payment,
       booking

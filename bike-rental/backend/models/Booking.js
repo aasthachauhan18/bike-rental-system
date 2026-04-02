@@ -4,58 +4,59 @@ const bookingSchema = new mongoose.Schema(
   {
     bookingId: {
       type: String,
-      unique: true
+      unique: true,
+      required: true,
     },
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
-      required: true
+      required: true,
     },
     bike: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Bike",
-      required: true
+      required: true,
     },
     days: {
       type: Number,
-      required: true
+      required: true,
     },
     startDate: {
       type: String,
-      required: true
+      required: true,
     },
     endDate: {
       type: String,
-      required: true
+      required: true,
     },
     pickupLocation: {
       type: String,
-      required: true
+      required: true,
     },
     subtotal: {
       type: Number,
-      required: true
+      required: true,
     },
     gst: {
       type: Number,
-      required: true
+      required: true,
     },
     grandTotal: {
       type: Number,
-      required: true
+      required: true,
     },
     status: {
       type: String,
       enum: ["Pending", "Active", "Completed", "Cancelled", "Rejected"],
-      default: "Pending"
+      default: "Pending",
     },
     bookedAt: {
-      type: String
+      type: String,
     },
     paidAt: {
       type: String,
-      default: ""
-    }
+      default: "",
+    },
   },
   { timestamps: true }
 );

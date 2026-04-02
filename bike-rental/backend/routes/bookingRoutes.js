@@ -6,7 +6,7 @@ import {
   getAllBookingsAdmin,
   getPendingBookings,
   approveBooking,
-  rejectBooking
+  rejectBooking,
 } from "../controllers/bookingController.js";
 import { protect, adminOnly } from "../middleware/authMiddleware.js";
 
